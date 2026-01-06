@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Two-Player Trivia Battle Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Player Setup -->
+  <div id="startScreen" class="screen">
+    <h2>Enter Player Names</h2>
+    <input type="text" id="p1" placeholder="Player 1 Name" />
+    <input type="text" id="p2" placeholder="Player 2 Name" />
+    <button onclick="goToCategoryScreen()">Choose Category</button>
+  </div>
+
+  <!-- SCREEN 2: Category Selection -->
+  <div id="categoryScreen" class="screen hide">
+    <h2>Select Category</h2>
+    <div id="roundNumberDisplay"></div>
+    <div id="categories" class="categoriesContainer"></div>
+    <button onclick="startGame()">Start Game</button>
+  </div>
+
+  <!-- SCREEN 3: Quiz Screen -->
+  <div id="quizScreen" class="screen hide">
+    <div class="topBar">
+      <span id="roundNumberDisplay"></span>
+      <span id="categoryDisplay"></span>
+      <span id="difficultyDisplay"></span>
+      <span id="playerTurn"></span>
+    </div>
+
+    <div id="scoreBoard" class="scoreBoard"></div>
+
+    <h3 id="question"></h3>
+    <div id="options" class="optionsContainer"></div>
+
+    <div class="bottomBar">
+      <button id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Round Summary -->
+  <div id="roundSummaryScreen" class="screen hide">
+    <h2>Round Summary</h2>
+    <pre id="roundScore"></pre>
+    <button id="nextRoundBtn" onclick="nextRound()">Next Round</button>
+    <button onclick="endGame()">End Game</button>
+  </div>
+
+  <!-- SCREEN 5: Final Result -->
+  <div id="finalResultScreen" class="screen hide">
+    <h2>Final Result</h2>
+    <pre id="finalResultText"></pre>
+    <button onclick="restartGame()">Restart Game</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
